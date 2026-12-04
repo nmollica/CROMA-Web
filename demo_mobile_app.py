@@ -263,12 +263,16 @@ def _results_cards(st):
                 html.Div(res["pos"], style={"fontWeight": "bold",
                                             "width": "60px"}),
                 html.Div(style={"width": "48px", "height": "48px",
-                                "backgroundColor": f"rgb({r},{g},{b})",
+                                "backgroundColor": f"rgb({br},{bg},{bb})",  # category color
                                 "borderRadius": "6px", "margin": "0 12px",
                                 "border": "1px solid #555"}),
-                dbc.Badge(res["label"],
-                          style={"backgroundColor": f"rgb({br},{bg},{bb})",
-                                 "color": "#000", "fontSize": "1rem"}),
+                html.Div([
+                    dbc.Badge(res["label"],
+                              style={"backgroundColor": f"rgb({br},{bg},{bb})",
+                                     "color": "#000", "fontSize": "1rem"}),
+                    html.Div(f"RGB: {r}, {g}, {b}",
+                             className="small text-muted mt-1"),
+                ]),
             ]))))
     return html.Div(cards, className="mt-2")
 
