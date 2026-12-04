@@ -109,7 +109,7 @@ def _img_fig(img_u8, overlay_cells=False, selected=None, classified=None,
             xs = [px0, px0 + pw, px0 + pw, px0, px0]
             ys = [py0, py0, py0 + ph, py0 + ph, py0]
             is_sel = selected is not None and i in selected
-            fill = "rgba(0,0,0,0.001)"
+            fill = "rgba(0,0,0,0.05)"
             line_color = "cyan"
             if classified is not None and i in classified:
                 r, g, b = badges[classified[i]]
