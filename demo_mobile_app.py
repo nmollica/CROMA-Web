@@ -16,7 +16,7 @@ from PIL import Image
 from dash import dcc, html, Input, Output, State, no_update
 import dash_bootstrap_components as dbc
 from dash_extensions.enrich import (
-    DashProxy, ServersideOutputTransform, Serverside,
+    DashProxy, ServersideOutputTransform, Serverside, FileSystemBackend,
     Output as EnrichOutput, Input as EnrichInput, State as EnrichState,
 )
 from flask_caching import Cache
@@ -29,9 +29,15 @@ from card import geometry
 # ---------------------------------------------------------------------------
 # App setup
 # ---------------------------------------------------------------------------
+demo_backend = FileSystemBackend(
+    cache_dir="/tmp/croma_demo_backend",
+    threshold=10,                 # keep at most ~10 sessions; prunes oldest
+    default_timeout=60 * 5,      # 5 min expiry
+)
+
 app = DashProxy(
     __name__,
-    transforms=[ServersideOutputTransform()],
+    transforms=[ServersideOutputTransform(backends=[demo_backend])],
     external_stylesheets=[dbc.themes.DARKLY],
     title="CROMA Demo",
     suppress_callback_exceptions=True,

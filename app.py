@@ -13,7 +13,7 @@ produces an Excel/CSV the user downloads. Google-Drive saving comes later.
 """
 
 import dash_bootstrap_components as dbc
-from dash_extensions.enrich import DashProxy, ServersideOutputTransform
+from dash_extensions.enrich import DashProxy, ServersideOutputTransform, Serverside, FileSystemBackend
 
 from flask_caching import Cache
 
@@ -32,6 +32,12 @@ from callbacks import (
 # ---------------------------------------------------------------------------
 # App setup
 # ---------------------------------------------------------------------------
+
+main_backend = FileSystemBackend(
+    cache_dir="/tmp/croma_main_backend",
+    threshold=20,
+    default_timeout=60 * 15,
+)
 
 app = DashProxy(
     __name__,
